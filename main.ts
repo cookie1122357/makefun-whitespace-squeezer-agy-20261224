@@ -2,6 +2,7 @@
 // Reads the single file in /input and writes the squeezed text to /output.
 // Every run of spaces/tabs inside a line becomes one space; runs at a
 // line's start or end are removed; LFs and all other bytes pass through.
+// Squeeze rule: collapse internal space/tab runs to one ASCII space and trim line-edge blanks.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const SPACE = 32;
@@ -35,6 +36,7 @@ function squeeze(input: Buffer): Buffer {
 }
 
 function main(): void {
+  // Locate the single .in file in /input and derive the matching .out filename.
   const names = readdirSync("/input").filter((name) => name.endsWith(".in"));
   if (names.length === 0) return;
   const id = names[0].slice(0, -3);
